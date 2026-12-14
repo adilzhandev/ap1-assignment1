@@ -20,12 +20,6 @@ func trace(name string) func() {
 	}
 }
 
-
-/* In defer trace("x")(), the function value and its arguments are evaluated
- immediately, so trace("x") runs at the start and prints "->". Only the call
-to the returned function is deferred, so it prints "<-" when the caller returns. */
-
-
 func fib(n int) int {
 	defer trace(fmt.Sprintf("fib(%d)", n))()
 	if n < 2 {
@@ -33,6 +27,12 @@ func fib(n int) int {
 	}
 	return fib(n-1) + fib(n-2)
 }
+
+/* 
+Explanation
+In defer trace("x")(), the function value and its arguments are evaluated
+ immediately, so trace("x") runs at the start and prints "->". Only the call
+to the returned function is deferred, so it prints "<-" when the caller returns. */
 
 func copyBook(id int) (status string) {
 	defer trace(fmt.Sprintf("copyBook(%d)", id))()
